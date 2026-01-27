@@ -10,7 +10,6 @@ export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
   const { messages, status, sendMessage } = useChat({
-    api: "/api/chat",
     onFinish: (message) => {
       console.log("Chat finished:", message);
     },
