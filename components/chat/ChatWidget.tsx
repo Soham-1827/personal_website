@@ -21,12 +21,15 @@ export function ChatWidget() {
   const isLoading = status === "streaming" || status === "submitted";
 
   const handleSend = (message: string) => {
-    sendMessage({ role: "user", content: message });
+    sendMessage({ 
+      role: "user", 
+      parts: [{ type: "text", text: message }] 
+    });
   };
 
   const chatMessages = messages.map((m) => {
-    let content = m.content;
-    if (!content && m.parts) {
+    let content = "";
+    if (m.parts) {
       content = m.parts
         .filter((part) => part.type === "text")
         .map((part) => part.text)
@@ -36,7 +39,7 @@ export function ChatWidget() {
     return {
       id: m.id,
       role: m.role as "user" | "assistant",
-      content: content || "",
+      content: content,
     };
   });
 
