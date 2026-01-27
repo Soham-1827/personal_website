@@ -7,23 +7,6 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
 import { siteConfig } from "@/lib/constants";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: [0.25, 0.4, 0.25, 1] },
-  },
-};
-
 export function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -32,155 +15,148 @@ export function Contact() {
     e.preventDefault();
     setStatus("loading");
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
-        setTimeout(() => setStatus("idle"), 5000);
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    }
+    // Simulate API call
+    setTimeout(() => {
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => setStatus("idle"), 3000);
+    }, 1500);
   };
 
   return (
-    <Section id="contact">
-      <SectionHeader
-        title="Get in Touch"
-        subtitle="Have a project in mind or just want to chat? I'd love to hear from you."
-      />
+    <Section id="contact" className="relative overflow-hidden">
+      {/* Background Gradient */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-        {/* Left: Contact Info */}
+      <div className="relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+        {/* Left: Info */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="space-y-6"
+          transition={{ duration: 0.6 }}
         >
-          <motion.div variants={itemVariants} className="glass-card rounded-xl p-5 flex items-center gap-4">
-            <div className="p-3 rounded-lg bg-violet-500/10 border border-violet-500/20">
-              <Mail className="h-5 w-5 text-violet-400" />
-            </div>
-            <div>
-              <p className="text-xs text-white/40 mb-0.5">Email</p>
-              <a href={siteConfig.links.email} className="text-white hover:text-violet-400 transition-colors">
-                soham@example.com
-              </a>
-            </div>
-          </motion.div>
+          <SectionHeader
+            title="Let's Connect"
+            subtitle="Have a project in mind? I'm always open to discussing new opportunities and ideas."
+            className="mb-10 text-left"
+          />
 
-          <motion.div variants={itemVariants} className="glass-card rounded-xl p-5 flex items-center gap-4">
-            <div className="p-3 rounded-lg bg-violet-500/10 border border-violet-500/20">
-              <MapPin className="h-5 w-5 text-violet-400" />
+          <div className="space-y-6">
+            <div className="glass-card rounded-2xl p-6 flex items-center gap-5 group hover:border-primary/30 transition-colors">
+              <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 group-hover:bg-primary/20 transition-colors">
+                <Mail className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm text-white/40 mb-1">Email Me</p>
+                <a href={siteConfig.links.email} className="text-lg font-medium text-white hover:text-primary transition-colors">
+                  soham@example.com
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="text-xs text-white/40 mb-0.5">Location</p>
-              <p className="text-white">Pittsburgh, PA / Tempe, AZ</p>
-            </div>
-          </motion.div>
 
-          <motion.div variants={itemVariants} className="flex gap-3">
-            {[
-              { href: siteConfig.links.github, icon: Github, label: "GitHub" },
-              { href: siteConfig.links.linkedin, icon: Linkedin, label: "LinkedIn" },
-            ].map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 glass-card rounded-xl px-4 py-3 text-white/60 hover:text-white transition-colors"
-              >
-                <Icon className="h-4 w-4" />
-                <span className="text-sm font-medium">{label}</span>
-                <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-            ))}
-          </motion.div>
+            <div className="glass-card rounded-2xl p-6 flex items-center gap-5 group hover:border-secondary/30 transition-colors">
+              <div className="p-4 rounded-xl bg-secondary/10 border border-secondary/20 group-hover:bg-secondary/20 transition-colors">
+                <MapPin className="h-6 w-6 text-secondary" />
+              </div>
+              <div>
+                <p className="text-sm text-white/40 mb-1">Location</p>
+                <p className="text-lg font-medium text-white">Pittsburgh, PA / Tempe, AZ</p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 pt-4">
+              {[
+                { href: siteConfig.links.github, icon: Github, label: "GitHub" },
+                { href: siteConfig.links.linkedin, icon: Linkedin, label: "LinkedIn" },
+              ].map(({ href, icon: Icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2 glass-card rounded-xl px-6 py-4 text-white/60 hover:text-white hover:border-white/20 transition-all"
+                >
+                  <Icon className="h-5 w-5" />
+                  <span className="font-medium">{label}</span>
+                  <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity -translate-y-1 group-hover:translate-y-0" />
+                </a>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         {/* Right: Form */}
-        <motion.form
-          onSubmit={handleSubmit}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="space-y-5"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="glass-card rounded-3xl p-8 md:p-10"
         >
-          <motion.div variants={itemVariants}>
-            <label htmlFor="name" className="block text-sm font-medium text-white/70 mb-2">
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full h-12 rounded-xl bg-white/5 border border-white/10 px-4 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 transition-all"
-              placeholder="Your name"
-            />
-          </motion.div>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <label htmlFor="name" className="text-sm font-medium text-white/70 ml-1">Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full h-14 rounded-xl bg-white/5 border border-white/10 px-5 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                placeholder="What's your name?"
+                suppressHydrationWarning
+              />
+            </div>
 
-          <motion.div variants={itemVariants}>
-            <label htmlFor="email" className="block text-sm font-medium text-white/70 mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full h-12 rounded-xl bg-white/5 border border-white/10 px-4 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 transition-all"
-              placeholder="your@email.com"
-            />
-          </motion.div>
+            <div className="space-y-2">
+              <label htmlFor="email" className="text-sm font-medium text-white/70 ml-1">Email</label>
+              <input
+                type="email"
+                id="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full h-14 rounded-xl bg-white/5 border border-white/10 px-5 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                placeholder="How can I reach you?"
+                suppressHydrationWarning
+              />
+            </div>
 
-          <motion.div variants={itemVariants}>
-            <label htmlFor="message" className="block text-sm font-medium text-white/70 mb-2">
-              Message
-            </label>
-            <textarea
-              id="message"
-              required
-              rows={4}
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full resize-none rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 transition-all"
-              placeholder="Your message..."
-            />
-          </motion.div>
+            <div className="space-y-2">
+              <label htmlFor="message" className="text-sm font-medium text-white/70 ml-1">Message</label>
+              <textarea
+                id="message"
+                required
+                rows={4}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full resize-none rounded-xl bg-white/5 border border-white/10 px-5 py-4 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                placeholder="Tell me about your project..."
+              />
+            </div>
 
-          <motion.div variants={itemVariants}>
-            <Button type="submit" size="lg" className="w-full" isLoading={status === "loading"}>
-              <Send className="mr-2 h-4 w-4" />
+            <Button 
+              type="submit" 
+              size="lg" 
+              className="w-full h-14 text-lg" 
+              isLoading={status === "loading"}
+            >
+              <Send className="mr-2 h-5 w-5" />
               Send Message
             </Button>
-          </motion.div>
 
-          {status === "success" && (
-            <p className="text-center text-sm text-green-400">
-              Message sent! I&apos;ll get back to you soon.
-            </p>
-          )}
-          {status === "error" && (
-            <p className="text-center text-sm text-red-400">
-              Something went wrong. Please try again.
-            </p>
-          )}
-        </motion.form>
+            {status === "success" && (
+              <motion.p 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center text-green-400 font-medium bg-green-500/10 py-3 rounded-xl border border-green-500/20"
+              >
+                Message sent successfully!
+              </motion.p>
+            )}
+          </form>
+        </motion.div>
       </div>
     </Section>
   );

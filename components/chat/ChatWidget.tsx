@@ -9,25 +9,37 @@ import { useChat } from "@ai-sdk/react";
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { messages, isLoading, setInput, handleSubmit } = useChat({
+  const { messages, status, sendMessage } = useChat({
     api: "/api/chat",
+    onFinish: (message) => {
+      console.log("Chat finished:", message);
+    },
+    onError: (error) => {
+      console.error("Chat error:", error);
+    },
   });
 
+  const isLoading = status === "streaming" || status === "submitted";
+
   const handleSend = (message: string) => {
-    setInput(message);
-    setTimeout(() => {
-      const syntheticEvent = {
-        preventDefault: () => {},
-      } as React.FormEvent<HTMLFormElement>;
-      handleSubmit(syntheticEvent);
-    }, 0);
+    sendMessage({ role: "user", content: message });
   };
 
-  const chatMessages = messages.map((m) => ({
-    id: m.id,
-    role: m.role as "user" | "assistant",
-    content: m.content,
-  }));
+  const chatMessages = messages.map((m) => {
+    let content = m.content;
+    if (!content && m.parts) {
+      content = m.parts
+        .filter((part) => part.type === "text")
+        .map((part) => part.text)
+        .join("");
+    }
+    
+    return {
+      id: m.id,
+      role: m.role as "user" | "assistant",
+      content: content || "",
+    };
+  });
 
   return (
     <div className="fixed bottom-6 right-6 z-50">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code, Brain, Globe, Database } from "lucide-react";
+import { Code, Brain, Globe, Database, Terminal, Cpu } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { skillCategories } from "@/data/skills";
 
@@ -10,6 +10,8 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   brain: Brain,
   globe: Globe,
   database: Database,
+  terminal: Terminal,
+  cpu: Cpu,
 };
 
 const containerVariants = {
@@ -25,23 +27,17 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.25, 0.4, 0.25, 1] },
+    transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] },
   },
-};
-
-const levelStyles = {
-  beginner: "bg-white/5 text-white/50 border-white/5",
-  intermediate: "bg-white/5 text-white/60 border-white/10",
-  advanced: "bg-violet-500/10 text-violet-300 border-violet-500/20",
-  expert: "bg-violet-600/20 text-violet-200 border-violet-500/30",
 };
 
 export function Skills() {
   return (
-    <Section id="skills">
+    <Section id="skills" className="relative">
       <SectionHeader
-        title="Skills"
-        subtitle="Technologies and tools I use to build products"
+        title="Technical Arsenal"
+        subtitle="Tools and technologies I use to bring ideas to life"
+        className="mb-16"
       />
 
       <motion.div
@@ -49,29 +45,29 @@ export function Skills() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className="grid sm:grid-cols-2 gap-6"
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
-        {skillCategories.map((category) => {
+        {skillCategories.map((category, index) => {
           const Icon = icons[category.icon] || Code;
 
           return (
             <motion.div
               key={category.name}
               variants={itemVariants}
-              className="glass-card rounded-2xl p-6"
+              className="glass-card rounded-2xl p-6 hover:bg-white/5 transition-colors duration-300 group"
             >
-              <div className="flex items-center gap-3 mb-5">
-                <div className="p-2.5 rounded-lg bg-violet-500/10 border border-violet-500/20">
-                  <Icon className="h-5 w-5 text-violet-400" />
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 rounded-xl bg-primary/10 border border-primary/20 group-hover:bg-primary/20 transition-colors">
+                  <Icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-lg font-medium text-white">{category.name}</h3>
+                <h3 className="text-xl font-bold text-white">{category.name}</h3>
               </div>
 
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className={`inline-flex items-center rounded-lg border px-3 py-1.5 text-sm transition-colors ${levelStyles[skill.level]}`}
+                    className="inline-flex items-center rounded-lg bg-white/5 border border-white/5 px-3 py-1.5 text-sm text-white/70 hover:text-white hover:border-white/20 transition-all duration-200 cursor-default"
                   >
                     {skill.name}
                   </span>

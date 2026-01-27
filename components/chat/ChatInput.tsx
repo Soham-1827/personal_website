@@ -29,6 +29,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         placeholder="Ask me anything..."
         disabled={disabled}
         className="flex-1 rounded-xl border border-gray-700 bg-gray-800/50 px-4 py-2.5 text-sm text-white placeholder-gray-500 backdrop-blur-sm transition-all duration-300 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 disabled:opacity-50"
+        suppressHydrationWarning
       />
       <motion.button
         type="submit"

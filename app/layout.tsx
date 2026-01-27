@@ -57,8 +57,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased bg-[#030712] text-white`}
+        className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased bg-[#030712] text-white relative min-h-screen`}
       >
+        <div className="fixed inset-0 z-[-1] bg-grid-pattern opacity-[0.03] pointer-events-none" />
+        <div className="fixed inset-0 z-[-1] bg-noise opacity-[0.02] pointer-events-none" />
         <Providers>{children}</Providers>
       </body>
     </html>

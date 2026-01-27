@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Github, ArrowUpRight, Star } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { projects, projectCategories } from "@/data/projects";
@@ -11,7 +11,7 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.08 },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
@@ -20,11 +20,11 @@ const cardVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.25, 0.4, 0.25, 1] },
+    transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] },
   },
   exit: {
     opacity: 0,
-    y: -10,
+    scale: 0.95,
     transition: { duration: 0.2 },
   },
 };
@@ -37,92 +37,31 @@ export function Projects() {
       ? projects
       : projects.filter((p) => p.category === activeCategory);
 
-  const featuredProject = projects.find((p) => p.featured && p.id === "ai-desktop-assistant");
-  const otherProjects = filteredProjects.filter((p) => p.id !== featuredProject?.id);
-
   return (
-    <Section id="projects">
+    <Section id="projects" className="relative">
       <SectionHeader
-        title="Projects"
-        subtitle="Selected work in AI/ML, data engineering, and full-stack development"
+        title="Featured Projects"
+        subtitle="A selection of my work in AI, Data Engineering, and Web Development"
+        className="mb-12"
       />
 
       {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2 mb-10">
+      <div className="flex flex-wrap justify-center gap-3 mb-16">
         {projectCategories.map((category) => (
           <button
             key={category.id}
             onClick={() => setActiveCategory(category.id)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
               activeCategory === category.id
-                ? "bg-violet-600 text-white"
+                ? "bg-primary text-white shadow-lg shadow-primary/25"
                 : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/5"
             }`}
+            suppressHydrationWarning
           >
             {category.name}
           </button>
         ))}
       </div>
-
-      {/* Featured Project */}
-      {featuredProject && activeCategory === "all" && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-8"
-        >
-          <div className="glass-card rounded-2xl p-6 md:p-8 glow-hover">
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <Tag variant="accent">Featured</Tag>
-              <div className="flex gap-3">
-                {featuredProject.github && (
-                  <a
-                    href={featuredProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/40 hover:text-white transition-colors"
-                  >
-                    <Github className="h-5 w-5" />
-                  </a>
-                )}
-                {featuredProject.demo && (
-                  <a
-                    href={featuredProject.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/40 hover:text-white transition-colors"
-                  >
-                    <ExternalLink className="h-5 w-5" />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <h3 className="text-xl md:text-2xl font-medium text-white mb-2">
-              {featuredProject.title}
-            </h3>
-            <p className="text-white/50 leading-relaxed mb-4 max-w-2xl">
-              {featuredProject.longDescription || featuredProject.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-4">
-              {featuredProject.tags.map((tag) => (
-                <Tag key={tag} variant="muted">{tag}</Tag>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-6 text-sm">
-              <span className="text-white/40">
-                <span className="text-cyan-400 font-medium">{"<"}200ms</span> latency
-              </span>
-              <span className="text-white/40">
-                <span className="text-cyan-400 font-medium">95%</span> intent accuracy
-              </span>
-            </div>
-          </div>
-        </motion.div>
-      )}
 
       {/* Project Grid */}
       <motion.div
@@ -131,10 +70,10 @@ export function Projects() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
       >
         <AnimatePresence mode="popLayout">
-          {(activeCategory === "all" ? otherProjects : filteredProjects).map((project) => (
+          {filteredProjects.map((project) => (
             <motion.article
               key={project.id}
               layout
@@ -142,48 +81,71 @@ export function Projects() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="group glass-card rounded-2xl p-6 glow-hover flex flex-col h-full"
+              className="group relative h-full"
             >
-              {/* Header */}
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <div className="flex gap-2">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/30 hover:text-white transition-colors"
+              {/* Gradient Border Effect */}
+              <div className="absolute -inset-0.5 bg-gradient-to-br from-primary via-secondary to-primary rounded-2xl opacity-0 group-hover:opacity-50 blur-sm transition-opacity duration-500" />
+              
+              <div className="relative h-full glass-card rounded-2xl p-8 flex flex-col bg-[#030712] group-hover:bg-[#030712]/90 transition-colors">
+                {/* Header */}
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <div className="flex gap-3">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                        aria-label="GitHub"
+                      >
+                        <Github className="h-5 w-5" />
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                        aria-label="Live Demo"
+                      >
+                        <ExternalLink className="h-5 w-5" />
+                      </a>
+                    )}
+                  </div>
+                  
+                  {/* Optional: Add star count or other badge if available in data */}
+                  {/* <div className="flex items-center gap-1 text-xs font-medium text-white/40 bg-white/5 px-2 py-1 rounded-md">
+                    <Star className="h-3 w-3" />
+                    <span>12</span>
+                  </div> */}
+                </div>
+
+                {/* Content */}
+                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">
+                  {project.title}
+                </h3>
+                
+                <p className="text-white/60 leading-relaxed mb-6 flex-1">
+                  {project.description}
+                </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2 mt-auto pt-6 border-t border-white/5">
+                  {project.tags.slice(0, 4).map((tag) => (
+                    <span 
+                      key={tag} 
+                      className="text-xs font-medium text-secondary bg-secondary/10 px-2.5 py-1 rounded-md border border-secondary/20"
                     >
-                      <Github className="h-4 w-4" />
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/30 hover:text-white transition-colors"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
+                      {tag}
+                    </span>
+                  ))}
+                  {project.tags.length > 4 && (
+                    <span className="text-xs font-medium text-white/40 px-2 py-1">
+                      +{project.tags.length - 4}
+                    </span>
                   )}
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-white/20 group-hover:text-white/60 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-
-              {/* Content */}
-              <h3 className="text-lg font-medium text-white mb-2 group-hover:text-violet-300 transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-sm text-white/50 leading-relaxed flex-1 mb-4">
-                {project.description}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <Tag key={tag} size="sm" variant="muted">{tag}</Tag>
-                ))}
               </div>
             </motion.article>
           ))}

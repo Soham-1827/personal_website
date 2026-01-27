@@ -6,15 +6,16 @@ export const siteConfig = {
   url: "https://sohamchoulwar.com",
   ogImage: "/og-image.png",
   links: {
-    github: "https://github.com/sohamchoulwar",
-    linkedin: "https://linkedin.com/in/sohamchoulwar",
-    twitter: "https://twitter.com/sohamchoulwar",
-    email: "mailto:soham@example.com",
+    github: "https://github.com/Soham-1827",
+    linkedin: "https://www.linkedin.com/in/soham-choulwar/",
+    twitter: "https://twitter.com/sohamchoulwar", // User didn't provide Twitter, keeping placeholder or could remove
+    email: "mailto:sohamchoulwar.27@gmail.com",
   },
 };
 
 export const navLinks = [
-  { name: "Experience", href: "#about" },
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
