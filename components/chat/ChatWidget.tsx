@@ -69,6 +69,7 @@ export function ChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/30 transition-all duration-300 hover:shadow-purple-500/50"
         aria-label={isOpen ? "Close chat" : "Open chat"}
+        suppressHydrationWarning
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

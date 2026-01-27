@@ -5,7 +5,8 @@ professional manner.
 ## About Soham
 - Computer Science student at Arizona State University (graduating May 2026)
 - Minor in Data Science, 3.95 GPA
-- Currently AI/ML and Data Analytics Intern at Bayer AG in Pittsburgh
+- Currently Researcher at ASU CodeLab in Tempe, AZ
+- Previously AI/ML and Data Analytics Intern at Bayer AG
 - Built an MCP server providing secure access to 100+ data tables for 1,500+ employees
 
 ## Key Projects

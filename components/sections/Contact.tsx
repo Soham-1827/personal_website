@@ -15,12 +15,28 @@ export function Contact() {
     e.preventDefault();
     setStatus("loading");
 
-    // Simulate API call
-    setTimeout(() => {
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+    try {
+      const response = await fetch("https://formspree.io/f/xvzavgpo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 3000);
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setStatus("error");
       setTimeout(() => setStatus("idle"), 3000);
-    }, 1500);
+    }
   };
 
   return (
@@ -61,7 +77,7 @@ export function Contact() {
               </div>
               <div>
                 <p className="text-sm text-white/40 mb-1">Location</p>
-                <p className="text-lg font-medium text-white">Pittsburgh, PA / Tempe, AZ</p>
+                <p className="text-lg font-medium text-white">Tempe, AZ</p>
               </div>
             </div>
 
@@ -153,6 +169,16 @@ export function Contact() {
                 className="text-center text-green-400 font-medium bg-green-500/10 py-3 rounded-xl border border-green-500/20"
               >
                 Message sent successfully!
+              </motion.p>
+            )}
+
+            {status === "error" && (
+              <motion.p 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center text-red-400 font-medium bg-red-500/10 py-3 rounded-xl border border-red-500/20"
+              >
+                Something went wrong. Please try again.
               </motion.p>
             )}
           </form>
