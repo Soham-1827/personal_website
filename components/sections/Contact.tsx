@@ -66,7 +66,7 @@ export function Contact() {
               <div>
                 <p className="text-sm text-white/40 mb-1">Email Me</p>
                 <a href={siteConfig.links.email} className="text-lg font-medium text-white hover:text-primary transition-colors">
-                  soham@example.com
+                  sohamchoulwar.27@gmail.com
                 </a>
               </div>
             </div>
