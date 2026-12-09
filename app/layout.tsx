@@ -1,67 +1,48 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
-import { Providers } from "@/components/Providers";
-import { siteConfig } from "@/lib/constants";
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Next, Kalam, Rozha_One } from "next/font/google";
+import { headers } from "next/headers";
+import { profile } from "@/data/profile";
+import { Rail } from "@/components/room/Rail";
+import { Bar } from "@/components/room/Bar";
+import { Dealer } from "@/components/dealer/Dealer";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const rozha = Rozha_One({ weight: "400", subsets: ["latin"], variable: "--font-rozha", display: "swap" });
+const kalam = Kalam({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-kalam", display: "swap" });
+const atkinson = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-atkinson", display: "swap" });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
+const description =
+  "Soham Choulwar: AI engineer (Qualcomm, Bayer, Walnutech), BS+MS Computer Science at ASU. Hold'em, chess, pickleball, and paradoxes.";
 
 export const metadata: Metadata = {
-  title: siteConfig.title,
-  description: siteConfig.description,
-  keywords: [
-    "Soham Choulwar",
-    "Software Engineer",
-    "AI/ML",
-    "Full Stack Developer",
-    "ASU",
-    "Bayer",
-    "Portfolio",
-  ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(profile.url),
+  title: { default: `${profile.name} · AI engineer`, template: `%s · ${profile.name}` },
+  description,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  openGraph: { type: "website", locale: "en_US", url: profile.url, title: profile.name, description, siteName: profile.name },
+  twitter: { card: "summary_large_image", title: profile.name, description },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#123a2b" };
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Reading the request makes every page render per request, so the proxy's CSP nonce is applied.
+  await headers();
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased bg-[#030712] text-white relative min-h-screen`}
-      >
-        <div className="fixed inset-0 z-[-1] bg-grid-pattern opacity-[0.03] pointer-events-none" />
-        <div className="fixed inset-0 z-[-1] bg-noise opacity-[0.02] pointer-events-none" />
-        <Providers>{children}</Providers>
+    <html lang="en" className={`${rozha.variable} ${kalam.variable} ${atkinson.variable}`}>
+      <body className="min-h-screen">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-md bg-card px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <Rail />
+        <main id="main">{children}</main>
+        <Bar />
+        <Dealer />
       </body>
     </html>
   );

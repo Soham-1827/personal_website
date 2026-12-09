@@ -1,139 +1,186 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   The card room. Felt carries the page; card stock carries content
+   you read closely; brass and oxblood are the furniture.
+   --------------------------------------------------------------- */
 @theme {
-  --color-background: #030712;
-  --color-foreground: #f9fafb;
-  
-  --color-primary: #8b5cf6;
-  --color-primary-foreground: #ffffff;
-  
-  --color-secondary: #06b6d4;
-  --color-secondary-foreground: #ffffff;
-  
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
-  
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
-  --animate-fade-up: fade-up 0.5s ease-out forwards;
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-  
-  @keyframes pulse-glow {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-  }
-  
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  --color-felt-950: oklch(0.17 0.035 162);
+  --color-felt-900: oklch(0.21 0.045 160);
+  --color-felt-800: oklch(0.27 0.06 159);
+  --color-felt-700: oklch(0.33 0.072 157);
+  --color-felt-600: oklch(0.4 0.08 155);
+
+  --color-rail-900: oklch(0.2 0.06 22);
+  --color-rail-800: oklch(0.26 0.08 24);
+  --color-rail-700: oklch(0.33 0.1 25);
+
+  --color-brass-300: oklch(0.86 0.09 85);
+  --color-brass-400: oklch(0.77 0.11 80);
+  --color-brass-600: oklch(0.56 0.09 72);
+  --color-walnut: oklch(0.24 0.03 55);
+
+  --color-card: oklch(0.955 0.022 86);
+  --color-card-shade: oklch(0.88 0.03 82);
+  --color-ink: oklch(0.21 0.02 50);
+  --color-ink-soft: oklch(0.38 0.025 55);
+  --color-card-red: oklch(0.5 0.19 27);
+  --color-chip-blue: oklch(0.46 0.11 250);
+
+  --color-chalk: oklch(0.94 0.03 92);
+  --color-chalk-dim: oklch(0.84 0.045 120);
+  --color-slate: oklch(0.24 0.02 175);
+
+  --font-display: var(--font-rozha), "Georgia", serif;
+  --font-hand: var(--font-kalam), "Comic Sans MS", cursive;
+  --font-sans: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 1px 1px oklch(0.1 0.02 160 / 0.35), 0 10px 24px -8px oklch(0.08 0.03 160 / 0.7);
+  --shadow-lift: 0 2px 2px oklch(0.1 0.02 160 / 0.35), 0 22px 40px -12px oklch(0.06 0.03 160 / 0.8);
 }
 
-/* Custom Utilities */
-@utility glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.3s ease;
-  
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
-    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
-  }
-}
-
-@utility gradient-text {
-  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@utility gradient-text-subtle {
-  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@utility section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
-  margin: 0 auto;
-  max-width: 80%;
-}
-
-@utility container-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-  
-  @media (min-width: 768px) {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-
-/* Global Styles */
 :root {
-  --background: #030712;
-  --foreground: #f9fafb;
+  color-scheme: dark;
+  /* Fine felt nap: a faint turbulence tile, the material itself. */
+  --felt-nap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.75 0 0 0 0 0.95 0 0 0 0 0.8 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--color-felt-950);
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-felt-900);
+  background-image:
+    var(--felt-nap),
+    radial-gradient(ellipse 70% 55% at 50% 22%, var(--color-felt-700), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 30%, var(--color-felt-800), var(--color-felt-950));
+  background-attachment: scroll, fixed, fixed;
+  color: var(--color-chalk);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
   line-height: 1.6;
-  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Background Elements */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  mask-image: linear-gradient(to bottom, transparent, black, transparent);
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.4);
-  color: white;
+  background: var(--color-brass-400);
+  color: var(--color-felt-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass-300);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* Scrollbar in the room's materials */
+* {
+  scrollbar-color: var(--color-felt-600) var(--color-felt-950);
+}
+
+input, textarea {
+  caret-color: var(--color-card-red);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ink drawings: strokes draw on once, then stay. */
+.ink-draw path,
+.ink-draw line,
+.ink-draw circle,
+.ink-draw ellipse,
+.ink-draw rect,
+.ink-draw polyline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ink-draw 1.6s var(--ease-out-expo) forwards;
+  animation-delay: var(--ink-delay, 0s);
+}
+
+@keyframes ink-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -40vh, 0) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.deal-in {
+  animation: deal-in 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--deal-delay, 0s);
+}
+
+/* Card flip */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.flip-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-draw path,
+  .ink-draw line,
+  .ink-draw circle,
+  .ink-draw ellipse,
+  .ink-draw rect,
+  .ink-draw polyline {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .deal-in {
+    animation: none;
+  }
+  .flip-card {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -26,8 +26,8 @@ export function initialBoard(): Board {
 export function applyMove(board: Board, move: Move): Board {
   const piece = board[move.from];
   if (!piece) throw new Error(`No piece to move: empty square ${move.from}`);
-  const { [move.from]: _moved, ...rest } = board;
-  return { ...rest, [move.to]: piece };
+  const rest = Object.fromEntries(Object.entries(board).filter(([sq]) => sq !== move.from));
+  return { ...rest, [move.to]: piece } as Board;
 }
 
 export function positionsAfter(moves: readonly Move[]): Board[] {
