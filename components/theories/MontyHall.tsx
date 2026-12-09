@@ -27,17 +27,20 @@ function Face({ ace }: { ace: boolean }) {
 
 /** Three cards, one ace. Pick, watch the dealer show a dud, then stay or switch. */
 export function MontyHall() {
-  const [prize, setPrize] = useState(() => Math.floor(Math.random() * 3));
+  // The ace is placed on the first pick, never during render, so server and client markup match.
+  const [prize, setPrize] = useState<number | null>(null);
   const [phase, setPhase] = useState<Phase>({ step: "pick" });
   const [tally, setTally] = useState<Tally>(emptyTally);
 
   function pick(i: number) {
     if (phase.step !== "pick") return;
-    setPhase({ step: "decide", pick: i, shown: revealDoor(prize, i) });
+    const ace = Math.floor(Math.random() * 3);
+    setPrize(ace);
+    setPhase({ step: "decide", pick: i, shown: revealDoor(ace, i) });
   }
 
   function decide(switched: boolean) {
-    if (phase.step !== "decide") return;
+    if (phase.step !== "decide" || prize === null) return;
     const final = switched ? otherDoor(phase.pick, phase.shown) : phase.pick;
     setTally((t) => recordRound(t, { switched, won: final === prize }));
     setPhase({ step: "done", pick: phase.pick, shown: phase.shown, final });
@@ -56,7 +59,7 @@ export function MontyHall() {
   }
 
   function again() {
-    setPrize(Math.floor(Math.random() * 3));
+    setPrize(null);
     setPhase({ step: "pick" });
   }
 
@@ -72,7 +75,7 @@ export function MontyHall() {
   return (
     <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
       <div>
-        <div className="flex justify-center gap-4 sm:gap-6">
+        <div className="flex justify-center gap-3 sm:gap-6">
           {[0, 1, 2].map((i) => {
             const faceUp = (phase.step !== "pick" && phase.shown === i) || phase.step === "done";
             const chosen = phase.step !== "pick" && (phase.step === "done" ? phase.final === i : phase.pick === i);
@@ -83,7 +86,7 @@ export function MontyHall() {
                 onClick={() => pick(i)}
                 disabled={phase.step !== "pick"}
                 aria-label={`Card ${i + 1}${faceUp ? (i === prize ? ", the ace" : ", a dud") : ", face down"}${chosen ? ", your card" : ""}`}
-                className={`w-[clamp(5rem,20vw,8rem)] rounded-xl transition-transform duration-300 enabled:hover:-translate-y-2 ${chosen ? "-translate-y-3 ring-2 ring-brass-300 ring-offset-4 ring-offset-slate" : ""}`}
+                className={`w-[clamp(4rem,20vw,8rem)] rounded-xl transition-transform duration-300 enabled:hover:-translate-y-2 ${chosen ? "-translate-y-3 ring-2 ring-brass-300 ring-offset-4 ring-offset-slate" : ""}`}
               >
                 <FlipCard flipped={faceUp} front={<CardBack />} back={<Face ace={i === prize} />} className="aspect-[5/7] w-full" />
               </button>

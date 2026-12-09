@@ -15,7 +15,7 @@ export default function TheoriesPage() {
       </RoomHeader>
 
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <div className="rounded-md border-[12px] border-walnut bg-slate p-6 shadow-[inset_0_0_60px_oklch(0.12_0.02_175/0.8),var(--shadow-lift)] sm:p-10 lg:p-14" style={{ backgroundImage: "var(--felt-nap)" }}>
+        <div className="rounded-md border-8 border-walnut bg-slate p-3.5 sm:border-[12px] shadow-[inset_0_0_60px_oklch(0.12_0.02_175/0.8),var(--shadow-lift)] sm:p-10 lg:p-14" style={{ backgroundImage: "var(--felt-nap)" }}>
           <section aria-labelledby="monty-h">
             <h2 id="monty-h" className="font-display text-[clamp(2.2rem,1.6rem+2.5vw,3.75rem)] leading-none text-chalk">The Monty Hall problem</h2>
             <p className="mt-3 max-w-[60ch] text-lg text-chalk/85">
