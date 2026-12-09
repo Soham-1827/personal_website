@@ -58,7 +58,7 @@ test("visitor can turn over the hole cards", async ({ page }) => {
 test("work moves update the chessboard", async ({ page }) => {
   await page.goto("/work");
   await page.getByRole("button", { name: /Show move 2, Nf3/ }).click();
-  await expect(page.getByRole("img", { name: /after 2\. Nf3, the move for Bayer/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /after 2\. Nf3, the move for Walnutech/ })).toBeVisible();
 });
 
 test("project cards flip to details and back with the keyboard", async ({ page }) => {

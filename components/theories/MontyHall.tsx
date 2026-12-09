@@ -10,6 +10,9 @@ type Phase = { step: "pick" } | { step: "decide"; pick: number; shown: number } 
 
 const pct = (r: number | null) => (r === null ? "—" : `${Math.round(r * 100)}%`);
 
+/** A random card index, 0–2. Kept outside the component so render stays pure. */
+const randomCard = () => Math.floor(Math.random() * 3);
+
 function Face({ ace }: { ace: boolean }) {
   return (
     <div className={`relative grid h-full w-full place-items-center rounded-[7%/5%] border border-card-shade bg-card shadow-[var(--shadow-card)] ${ace ? "text-card-red" : "text-ink/35"}`}>
@@ -34,7 +37,7 @@ export function MontyHall() {
 
   function pick(i: number) {
     if (phase.step !== "pick") return;
-    const ace = Math.floor(Math.random() * 3);
+    const ace = randomCard();
     setPrize(ace);
     setPhase({ step: "decide", pick: i, shown: revealDoor(ace, i) });
   }
@@ -49,8 +52,8 @@ export function MontyHall() {
   function simulate(n: number) {
     let t = tally;
     for (let k = 0; k < n; k++) {
-      const p = Math.floor(Math.random() * 3);
-      const first = Math.floor(Math.random() * 3);
+      const p = randomCard();
+      const first = randomCard();
       const shown = revealDoor(p, first);
       t = recordRound(t, { switched: false, won: first === p });
       t = recordRound(t, { switched: true, won: otherDoor(first, shown) === p });

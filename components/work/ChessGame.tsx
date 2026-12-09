@@ -8,7 +8,7 @@ import { ChessBoard } from "./ChessBoard";
 
 /** Each job is a move. Scroll or pick a move and the board follows. */
 export function ChessGame({ jobs }: { jobs: readonly Job[] }) {
-  const [active, setActive] = useState(jobs.length - 1);
+  const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion() ?? false;
   const refs = useRef<(HTMLElement | null)[]>([]);
 
