@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude / impeccable local state
+.claude/settings.local.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
